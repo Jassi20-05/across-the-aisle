@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Across the Aisle Design System - Clean, Professional, Minimalist */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base colors - Clean neutrals */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 18%;
+
+    /* Card system */
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+    --card-shadow: 220 13% 18% / 0.04;
+
+    /* Interactive elements */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+
+    /* Brand colors - Neutral with subtle accent */
+    --primary: 260 8% 15%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 260 8% 25%;
+
+    /* Secondary elements */
+    --secondary: 220 13% 97%;
+    --secondary-foreground: 220 13% 18%;
+    --secondary-hover: 220 13% 94%;
+
+    /* Muted elements */
+    --muted: 220 13% 97%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Accent - Subtle purple for highlights */
+    --accent: 260 4% 96%;
+    --accent-foreground: 260 8% 15%;
+
+    /* Political bias indicators */
+    --liberal: 217 91% 60%;
+    --liberal-light: 217 91% 95%;
+    --conservative: 0 84% 60%;
+    --conservative-light: 0 84% 95%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 260 8% 15%;
+
+    /* Spacing and layout */
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 13% 18% / 0.05);
+    --shadow: 0 4px 6px -1px hsl(220 13% 18% / 0.1), 0 2px 4px -1px hsl(220 13% 18% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(220 13% 18% / 0.1), 0 4px 6px -2px hsl(220 13% 18% / 0.05);
+
+    /* Gradients */
+    --gradient-subtle: linear-gradient(135deg, hsl(var(--background)), hsl(220 13% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(260 8% 25%));
+
+    /* Typography */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 13% 9%;
+    --foreground: 220 13% 98%;
+    --card: 220 13% 12%;
+    --card-foreground: 220 13% 98%;
+    --primary: 220 13% 98%;
+    --primary-foreground: 220 13% 9%;
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 220 13% 98%;
+    --muted: 220 13% 15%;
+    --muted-foreground: 220 9% 54%;
+    --accent: 220 13% 15%;
+    --accent-foreground: 220 13% 98%;
+    --border: 220 13% 21%;
+    --input: 220 13% 21%;
+    --ring: 220 13% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .search-focus {
+    @apply ring-2 ring-primary/20 border-primary/50;
+  }
+
+  .category-chip {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium
+           bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .category-chip.active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .article-card {
+    @apply bg-card rounded-lg border p-6 hover:shadow-lg transition-all duration-200;
+  }
+
+  .bias-label {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium;
+  }
+
+  .bias-liberal {
+    @apply bg-liberal/10 text-liberal border border-liberal/20;
+  }
+
+  .bias-conservative {
+    @apply bg-conservative/10 text-conservative border border-conservative/20;
+  }
+}
+
+/* Target Cursor Animation */
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}

@@ -1,0 +1,4 @@
+project_id = "tkohegqatofkheltevbi"
+
+[functions.fetch-news]
+verify_jwt = false
